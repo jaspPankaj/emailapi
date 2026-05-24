@@ -20,7 +20,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',   # must be first
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -57,37 +57,25 @@ DATABASES = {
     }
 }
 
-# ── CORS ────────────────────────────────────────────────
-# Add every React app domain here
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:5173",           # Vite dev server
-    "https://your-portfolio.vercel.app",
-]
-# Allow all for development (remove in strict production)
-CORS_ALLOW_ALL_ORIGINS = True
+# ── CORS ─────────────────────────────────────────────────────
+CORS_ALLOW_ALL_ORIGINS = True   # tighten later per project
 
-# ── EMAIL (Gmail SMTP) ───────────────────────────────────
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = config('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = config('EMAIL_HOST_USER')
-RECIPIENT_EMAIL = config('RECIPIENT_EMAIL')
-
-# ── REST FRAMEWORK ───────────────────────────────────────
+# ── REST FRAMEWORK (rate limiting) ───────────────────────────
 REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_CLASSES': [
         'rest_framework.throttling.AnonRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/hour',   # max 10 submissions per hour per IP
+        'anon': '10/hour',
     }
 }
 
+# ── RESEND (replaces Gmail SMTP entirely) ─────────────────────
+RESEND_API_KEY  = config('RESEND_API_KEY')
+RECIPIENT_EMAIL = config('RECIPIENT_EMAIL')
+
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
